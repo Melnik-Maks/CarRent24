@@ -1,0 +1,66 @@
+header
+  .wrap
+    h1 CarRent
+    nav
+      a(href="#search") Пошук
+      a(href="#cars") Автомобілі
+      a(href="#contact") Контакти
+
+main
+  section#search
+    .wrap
+      h2 Пошук автомобіля
+      form
+        .field
+          label Місто
+          select
+            option Київ
+            option Львів
+            option Одеса
+        .field
+          label Дата подачі
+          input(type="date")
+        .field
+          label Дата повернення
+          input(type="date")
+        .field
+          label Клас авто
+          select
+            option Економ
+            option Стандарт
+            option Преміум
+        .field
+          label Коробка передач
+          select
+            option Автомат
+            option Механіка
+        button(type="button") Пошук
+
+  section#cars
+    .wrap
+      h2 Доступні автомобілі
+
+      .car
+        img(src="/img/tucson.avif" alt="Hyundai Tucson")
+        h3 Hyundai Tucson
+        p Позашляховик, 2023, 5 місць, автомат
+        p Ціна: $72 / доба
+        button(type="button") Забронювати
+
+      .car
+        img(src="/src/img/mgzs.jpg" alt="MG ZS")
+        h3 MG ZS
+        p Середній клас, 2024, 5 місць, автомат
+        p Ціна: $44 / доба
+        button(type="button") Забронювати
+
+      .car
+        img(src="/src/img/troc.jpg" alt="Volkswagen T-Roc")
+        h3 Volkswagen T-Roc
+        p Кросовер, 2023, 5 місць, автомат
+        p Ціна: $60 / доба
+        button(type="button") Забронювати
+
+footer#contact
+  .wrap
+    p © 2025 CarRent

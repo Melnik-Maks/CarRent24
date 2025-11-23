@@ -1,0 +1,126 @@
+:root {
+  --white: #FFFFFF;
+  --silver: #E5E7EB;
+  --black: #111827;
+  --gold:  #D4A94F;
+  --blue:  #1D4ED8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--silver);
+  color: var(--black);
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+header {
+  background: var(--black);
+  color: var(--white);
+}
+
+header h1 {
+  margin: 0;
+  padding: 10px 0;
+}
+
+header nav {
+  padding-bottom: 10px;
+}
+
+header a {
+  color: var(--white);
+  text-decoration: none;
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+section {
+  margin-top: 15px;
+}
+
+section#search {
+  background: var(--white);
+  padding: 10px 0;
+}
+
+section#search h2 {
+  margin-top: 0;
+}
+
+section#search form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+}
+
+.field label {
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.field select,
+.field input {
+  padding: 5px;
+  border: 1px solid var(--silver);
+}
+
+button {
+  padding: 7px 10px;
+  border: none;
+  background: var(--blue);
+  color: var(--white);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+section#cars {
+  background: var(--white);
+  padding: 10px 0 15px;
+}
+
+section#cars h2 {
+  margin-top: 0;
+}
+
+.car {
+  border: 1px solid var(--silver);
+  padding: 8px;
+  margin-bottom: 10px;
+  background: var(--white);
+}
+
+.car img {
+  width: 100%;
+  max-width: 300px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+footer {
+  margin-top: 15px;
+  background: var(--black);
+  color: var(--white);
+}
+
+footer p {
+  margin: 0;
+  padding: 8px 0;
+  font-size: 13px;
+  text-align: center;
+}
