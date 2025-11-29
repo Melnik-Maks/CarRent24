@@ -1,66 +1,279 @@
-header
-  .wrap
-    h1 CarRent
-    nav
-      a(href="#search") Пошук
-      a(href="#cars") Автомобілі
-      a(href="#contact") Контакти
+mixin button(text, modifier)
+  button.button(class=modifier type="button")= text
 
-main
-  section#search
-    .wrap
-      h2 Пошук автомобіля
-      form
-        .field
-          label Місто
-          select
-            option Київ
-            option Львів
-            option Одеса
-        .field
-          label Дата подачі
-          input(type="date")
-        .field
-          label Дата повернення
-          input(type="date")
-        .field
-          label Клас авто
-          select
-            option Економ
-            option Стандарт
-            option Преміум
-        .field
-          label Коробка передач
-          select
-            option Автомат
-            option Механіка
-        button(type="button") Пошук
+mixin carCard(id, name, className, city, price, img, gear, year, seats, fuel)
+  article.car-card(
+    data-id=id
+    data-class=className
+    data-gear=gear
+    data-city=city
+  )
+    figure.car-card__image-wrap
+      img.car-card__image(src=img alt=name)
+    div.car-card__body
+      h3.car-card__title= name
+      p.car-card__class= className
+      p.car-card__city= city
+      ul.car-card__meta
+        li #{year} рік
+        li #{seats} місць
+        li #{gear}
+        li #{fuel}
+      p.car-card__price
+        span.car-card__price-label від
+        span.car-card__price-value #{price} грн/добу
+      button.button.button--gold.book-btn(
+        type="button"
+        data-car=name
+        data-price=price
+        data-id=id
+      ) Забронювати
 
-  section#cars
-    .wrap
-      h2 Доступні автомобілі
 
-      .car
-        img(src="RentCar24/src/img/tucson.jpg" alt="Hyundai Tucson")
-        h3 Hyundai Tucson
-        p Позашляховик, 2023, 5 місць, автомат
-        p Ціна: $72 / доба
-        button(type="button") Забронювати
+doctype html
+html(lang="uk")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title CarRent — оренда авто
+  body
+    header.site-header
+      .container.header__inner
+        a.header__brand(href="#top")
+          img.header__logo(src="RentCar24/src/img/logo.png" alt="CarRent24 Logo")
+          .header__logo-text
+            .header__logo-title CarRent24
+            .header__logo-subtitle Оренда авто
 
-      .car
-        img(src="RentCar24/src/img/MG-ZS.jpg" alt="MG ZS")
-        h3 MG ZS
-        p Середній клас, 2024, 5 місць, автомат
-        p Ціна: $44 / доба
-        button(type="button") Забронювати
+        nav.header__nav
+          a.header__link(href="#search") Пошук авто
+          a.header__link(href="#cars") Каталог
+          a.header__link(href="#booking") Оформлення
+          a.header__link(href="#mybookings") Мої бронювання
 
-      .car
-        img(src="RentCar24/src/img/VolkswagenT-Roc.jpg" alt="Volkswagen T-Roc")
-        h3 Volkswagen T-Roc
-        p Кросовер, 2023, 5 місць, автомат
-        p Ціна: $60 / доба
-        button(type="button") Забронювати
+    main.site-main
+      section#hero.hero
+        .container.hero__inner
+          .hero__text
+            h1.hero__title Оренда авто онлайн за кілька кліків
+            p.hero__subtitle
+              | Оберіть місто, дати та параметри — система покаже доступні автомобілі 
+              | і допоможе швидко оформити бронювання.
+            ul.hero__benefits
+              li Безпечні платежі та депозит
+              li Прозорі тарифи та штрафи
+              li Актуальна доступність автопарку
 
-footer#contact
-  .wrap
-    p © 2025 CarRent
+      section#search.search
+        .container
+          h2.section-title Пошук автомобіля
+          form#searchForm.search-form
+            .search-form__row
+              .field
+                label(for="city") Місто
+                select#city(name="city")
+                  option Київ
+                  option Львів
+                  option Одеса
+
+              .field
+                label(for="fromDate") Дата початку
+                input#fromDate(type="date" name="fromDate")
+
+              .field
+                label(for="toDate") Дата завершення
+                input#toDate(type="date" name="toDate")
+
+            .search-form__row
+              .field
+                label(for="carClass") Клас авто
+                select#carClass(name="carClass")
+                  option(value="Будь-який") Будь-який
+                  option(value="Економ") Економ
+                  option(value="Середній") Середній
+                  option(value="Позашляховик") Позашляховик
+
+              .field
+                label(for="gear") Коробка передач
+                select#gear(name="gear")
+                  option(value="Будь-яка") Будь-яка
+                  option(value="Автомат") Автомат
+                  option(value="Механіка") Механіка
+
+              .field.search-form__button-wrap
+                button.button.button--primary(type="submit") Знайти авто
+
+      section#cars.cars
+        .container
+          h2.section-title Доступні автомобілі
+
+          .cars-grid
+            +carCard(
+              "car1",
+              "Hyundai Tucson",
+              "Позашляховик",
+              "Київ",
+              2700,
+              "RentCar24/src/img/tucson.jpg",
+              "Автомат",
+              2023,
+              5,
+              "9 л / 100 км"
+            )
+
+            +carCard(
+              "car2",
+              "Kia Rio",
+              "Економ",
+              "Київ",
+              1500,
+              "RentCar24/src/img/kia-rio.webp",
+              "Механіка",
+              2022,
+              5,
+              "6.2 л / 100 км"
+            )
+
+            +carCard(
+              "car3",
+              "Skoda Octavia",
+              "Середній",
+              "Київ",
+              2200,
+              "RentCar24/src/img/skoda-octavia.jpg",
+              "Автомат",
+              2023,
+              5,
+              "7.1 л / 100 км"
+            )
+
+            +carCard(
+              "car4",
+              "MG ZS",
+              "Середній",
+              "Львів",
+              2100,
+              "RentCar24/src/img/mg-zs.jpg",
+              "Автомат",
+              2024,
+              5,
+              "7.5 л / 100 км"
+            )
+
+            +carCard(
+              "car5",
+              "Renault Clio",
+              "Економ",
+              "Львів",
+              1600,
+              "RentCar24/src/img/renault-clio.jpg",
+              "Механіка",
+              2021,
+              5,
+              "5.9 л / 100 км"
+            )
+
+            +carCard(
+              "car6",
+              "Mazda CX-5",
+              "Позашляховик",
+              "Львів",
+              2800,
+              "RentCar24/src/img/mazda-cx5.webp",
+              "Автомат",
+              2023,
+              5,
+              "8.3 л / 100 км"
+            )
+
+            +carCard(
+              "car7",
+              "Volkswagen T-Roc",
+              "Економ",
+              "Одеса",
+              1900,
+              "RentCar24/src/img/volkswagent-roc.jpg",
+              "Механіка",
+              2023,
+              5,
+              "6.6 л / 100 км"
+            )
+
+            +carCard(
+              "car8",
+              "Ford Focus",
+              "Середній",
+              "Одеса",
+              2000,
+              "RentCar24/src/img/ford-focus.webp",
+              "Автомат",
+              2022,
+              5,
+              "6.8 л / 100 км"
+            )
+
+            +carCard(
+              "car9",
+              "Dacia Sandero",
+              "Економ",
+              "Одеса",
+              1400,
+              "RentCar24/src/img/dacia-sandero.jpg",
+              "Механіка",
+              2021,
+              5,
+              "5.7 л / 100 км"
+            )
+
+      section#booking.booking
+        .container
+          h2.section-title Оформлення бронювання
+
+          .booking__layout
+            form#bookingForm.booking-form
+              .field
+                label(for="carName") Обраний автомобіль
+                input#carName(type="text" name="carName" readonly placeholder="Натисніть «Забронювати» у картці авто")
+                input#carId(type="hidden" name="carId")
+
+              .field
+                label(for="fullName") ПІБ
+                input#fullName(type="text" name="fullName" required)
+
+              .field
+                label(for="email") Електронна пошта
+                input#email(type="email" name="email" required)
+
+              .field
+                label(for="phone") Телефон
+                input#phone(type="tel" name="phone" required)
+
+              .booking-form__row
+                .field
+                  label(for="startDate") Дата початку оренди
+                  input#startDate(type="date" name="startDate" required)
+
+                .field
+                  label(for="endDate") Дата завершення оренди
+                  input#endDate(type="date" name="endDate" required)
+
+              .field
+                label Розрахунок вартості бронювання
+                .booking-pricing
+                  .booking-pricing__row
+                    label(for="basePrice") Ціна за добу, грн
+                    input#basePrice(type="number" name="basePrice" min="0" step="100" readonly placeholder="0")
+                  .booking-pricing__row
+                    label(for="totalPrice") Загальна сума, грн
+                    input#totalPrice(type="number" name="totalPrice" readonly placeholder="0")
+
+              button.button.button--primary(type="submit") Підтвердити бронювання
+
+            .booking__list
+              h3.booking__list-title Мої бронювання
+              ul#bookingList.booking-list
+                li.booking-list__empty Немає активних бронювань
+
+    footer.site-footer
+      .container.footer__inner
+        p.footer__copy © 2025 CarRent24
